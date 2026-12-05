@@ -26,11 +26,13 @@ public class Main {
         }
 
         System.out.println("=================================");
-        System.out.println("       Z-APP SYSTEM");
+        System.out.println("          Z-APP SYSTEM");
         System.out.println("=================================");
         System.out.println("1. Sorting System");
-        System.out.println("2. Cari Nama Pengguna");
+        System.out.println("2. Cari Nama Pengguna (Binary Search)");
         System.out.println("3. Pencarian Harga Toko");
+        System.out.println("4. Cari Nama Pengguna (Fibonacci Search)");
+        System.out.println("5. Pembayaran dan Hitung Kembalian");
         System.out.print("Pilihan: ");
 
         int menu = input.nextInt();
@@ -46,6 +48,14 @@ public class Main {
 
             case 3:
                 priceMenu(input);
+                break;
+
+            case 4:
+                fibonacciMenu(input);
+                break;
+
+            case 5:
+                paymentMenu(input);
                 break;
 
             default:
@@ -202,5 +212,56 @@ public class Main {
         } else {
             System.out.println("Harga tidak ditemukan.");
         }
+    }
+
+    public static void fibonacciMenu(Scanner input) {
+        System.out.println("\n=== DATA NAMA PENGGUNA ===");
+
+        for (String username : usernames) {
+            System.out.print(username + " ");
+        }
+
+        System.out.print("\nMasukkan username yang dicari: ");
+        String target = input.next();
+
+        int result = FibonacciSearch.search(usernames, target);
+
+        if (result != -1) {
+            System.out.println("\nUsername ditemukan!");
+            System.out.println("Username: " + usernames[result]);
+            System.out.println("Indeks: " + result);
+        } else {
+            System.out.println("\nUsername tidak ditemukan.");
+        }
+    }
+
+    public static void paymentMenu(Scanner input) {
+        System.out.println("\n=== DAFTAR HARGA PRODUK ===");
+
+        for (int i = 0; i < prices.length; i++) {
+            System.out.println((i + 1) + ". Rp" + prices[i]);
+        }
+
+        System.out.print("\nPilih nomor produk: ");
+        int pilihan = input.nextInt();
+
+        if (pilihan < 1 || pilihan > prices.length) {
+            System.out.println("Pilihan produk tidak valid.");
+            return;
+        }
+
+        int price = prices[pilihan - 1];
+
+        System.out.println("\nHarga produk: Rp" + price);
+
+        System.out.print("Masukkan uang yang diterima: Rp");
+        int payment = input.nextInt();
+
+        if (payment < 0) {
+            System.out.println("Jumlah pembayaran tidak valid.");
+            return;
+        }
+
+        GreedyCoinChange.calculateChange(price, payment);
     }
 }
