@@ -12,7 +12,11 @@ public class Main {
 
     static int[] prices = new int[50];
 
+    static BST searchHistory = new BST();
+    static HuffmanCoding huffman = new HuffmanCoding();
+
     public static void main(String[] args) {
+
         Scanner input = new Scanner(System.in);
 
         int[] data = new int[100];
@@ -25,47 +29,82 @@ public class Main {
             prices[i] = (i + 1) * 10000;
         }
 
-        System.out.println("=================================");
-        System.out.println("          Z-APP SYSTEM");
-        System.out.println("=================================");
-        System.out.println("1. Sorting System");
-        System.out.println("2. Cari Nama Pengguna (Binary Search)");
-        System.out.println("3. Pencarian Harga Toko");
-        System.out.println("4. Cari Nama Pengguna (Fibonacci Search)");
-        System.out.println("5. Pembayaran dan Hitung Kembalian");
-        System.out.print("Pilihan: ");
+        boolean running = true;
 
-        int menu = input.nextInt();
+        while (running) {
 
-        switch (menu) {
-            case 1:
-                sortingMenu(input, data);
-                break;
+            System.out.println("\n=================================");
+            System.out.println("          Z-APP SYSTEM");
+            System.out.println("=================================");
+            System.out.println("1. Sorting System");
+            System.out.println("2. Cari Nama Pengguna (Binary Search)");
+            System.out.println("3. Pencarian Harga Toko");
+            System.out.println("4. Cari Nama Pengguna (Fibonacci Search)");
+            System.out.println("5. Pembayaran dan Hitung Kembalian");
+            System.out.println("6. Riwayat Pencarian (BST)");
+            System.out.println("7. Kompresi Obrolan (Huffman Coding)");
+            System.out.println("0. Keluar");
+            System.out.println("=================================");
 
-            case 2:
-                usernameMenu(input);
-                break;
+            int menu = readInt(input, "Pilihan: ");
 
-            case 3:
-                priceMenu(input);
-                break;
+            switch (menu) {
+                case 1:
+                    sortingMenu(input, data);
+                    break;
 
-            case 4:
-                fibonacciMenu(input);
-                break;
+                case 2:
+                    usernameMenu(input);
+                    break;
 
-            case 5:
-                paymentMenu(input);
-                break;
+                case 3:
+                    priceMenu(input);
+                    break;
 
-            default:
-                System.out.println("Pilihan tidak valid.");
+                case 4:
+                    fibonacciMenu(input);
+                    break;
+
+                case 5:
+                    paymentMenu(input);
+                    break;
+
+                case 6:
+                    searchHistoryMenu(input);
+                    break;
+
+                case 7:
+                    chatCompressionMenu(input);
+                    break;
+
+                case 0:
+                    running = false;
+                    System.out.println("Terima kasih telah menggunakan Z-App!");
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak valid.");
+            }
         }
 
         input.close();
     }
 
+    public static int readInt(Scanner input, String message) {
+        while (true) {
+            System.out.print(message);
+            String value = input.nextLine();
+
+            try {
+                return Integer.parseInt(value.trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Masukkan angka yang valid!");
+            }
+        }
+    }
+
     public static void sortingMenu(Scanner input, int[] data) {
+
         System.out.println("\nPilih Algoritma Sorting:");
         System.out.println("1. Bubble Sort");
         System.out.println("2. Selection Sort");
@@ -73,9 +112,8 @@ public class Main {
         System.out.println("4. Shell Sort");
         System.out.println("5. Merge Sort");
         System.out.println("6. Quick Sort");
-        System.out.print("Pilihan: ");
 
-        int algoritma = input.nextInt();
+        int algoritma = readInt(input, "Pilihan: ");
 
         if (algoritma < 1 || algoritma > 6) {
             System.out.println("Pilihan algoritma tidak valid.");
@@ -85,9 +123,8 @@ public class Main {
         System.out.println("\nPilih Urutan:");
         System.out.println("1. Ascending");
         System.out.println("2. Descending");
-        System.out.print("Pilihan: ");
 
-        int urutan = input.nextInt();
+        int urutan = readInt(input, "Pilihan: ");
 
         if (urutan != 1 && urutan != 2) {
             System.out.println("Pilihan urutan tidak valid.");
@@ -156,6 +193,7 @@ public class Main {
     }
 
     public static void usernameMenu(Scanner input) {
+
         System.out.println("\n=== DATA NAMA PENGGUNA ===");
 
         for (String username : usernames) {
@@ -163,7 +201,12 @@ public class Main {
         }
 
         System.out.print("\nMasukkan username yang dicari: ");
-        String target = input.next();
+        String target = input.nextLine().trim();
+
+        if (target.isEmpty()) {
+            System.out.println("Username tidak boleh kosong.");
+            return;
+        }
 
         System.out.println("\nProses Binary Search:");
 
@@ -171,27 +214,28 @@ public class Main {
 
         if (result != -1) {
             System.out.println("Username ditemukan pada indeks: " + result);
+            System.out.println("\nMenyimpan ke riwayat pencarian BST:");
+            searchHistory.insert(usernames[result]);
         } else {
             System.out.println("Username tidak ditemukan.");
         }
     }
 
     public static void priceMenu(Scanner input) {
+
         System.out.println("\n=== DATA HARGA TOKO ===");
 
         for (int price : prices) {
             System.out.print(price + " ");
         }
 
-        System.out.print("\nMasukkan harga yang dicari: ");
-        int target = input.nextInt();
+        int target = readInt(input, "\nMasukkan harga yang dicari: ");
 
         System.out.println("\nPilih Algoritma Pencarian:");
         System.out.println("1. Binary Search");
         System.out.println("2. Interpolation Search");
-        System.out.print("Pilihan: ");
 
-        int pilihan = input.nextInt();
+        int pilihan = readInt(input, "Pilihan: ");
 
         int result;
 
@@ -215,6 +259,7 @@ public class Main {
     }
 
     public static void fibonacciMenu(Scanner input) {
+
         System.out.println("\n=== DATA NAMA PENGGUNA ===");
 
         for (String username : usernames) {
@@ -222,7 +267,12 @@ public class Main {
         }
 
         System.out.print("\nMasukkan username yang dicari: ");
-        String target = input.next();
+        String target = input.nextLine().trim();
+
+        if (target.isEmpty()) {
+            System.out.println("Username tidak boleh kosong.");
+            return;
+        }
 
         int result = FibonacciSearch.search(usernames, target);
 
@@ -230,20 +280,23 @@ public class Main {
             System.out.println("\nUsername ditemukan!");
             System.out.println("Username: " + usernames[result]);
             System.out.println("Indeks: " + result);
+
+            System.out.println("\nMenyimpan ke riwayat pencarian BST:");
+            searchHistory.insert(usernames[result]);
         } else {
             System.out.println("\nUsername tidak ditemukan.");
         }
     }
 
     public static void paymentMenu(Scanner input) {
+
         System.out.println("\n=== DAFTAR HARGA PRODUK ===");
 
         for (int i = 0; i < prices.length; i++) {
             System.out.println((i + 1) + ". Rp" + prices[i]);
         }
 
-        System.out.print("\nPilih nomor produk: ");
-        int pilihan = input.nextInt();
+        int pilihan = readInt(input, "\nPilih nomor produk: ");
 
         if (pilihan < 1 || pilihan > prices.length) {
             System.out.println("Pilihan produk tidak valid.");
@@ -254,8 +307,7 @@ public class Main {
 
         System.out.println("\nHarga produk: Rp" + price);
 
-        System.out.print("Masukkan uang yang diterima: Rp");
-        int payment = input.nextInt();
+        int payment = readInt(input, "Masukkan uang yang diterima: Rp");
 
         if (payment < 0) {
             System.out.println("Jumlah pembayaran tidak valid.");
@@ -263,5 +315,72 @@ public class Main {
         }
 
         GreedyCoinChange.calculateChange(price, payment);
+    }
+
+    public static void searchHistoryMenu(Scanner input) {
+
+        boolean running = true;
+
+        while (running) {
+
+            System.out.println("\n=================================");
+            System.out.println("       SEARCH HISTORY - BST");
+            System.out.println("=================================");
+            System.out.println("1. Tambah Riwayat Pencarian");
+            System.out.println("2. Cari Riwayat Pencarian");
+            System.out.println("3. Tampilkan Riwayat (In-Order)");
+            System.out.println("4. Tampilkan Struktur BST");
+            System.out.println("0. Kembali ke Menu Utama");
+
+            int pilihan = readInt(input, "Pilihan: ");
+
+            switch (pilihan) {
+                case 1:
+                    System.out.print("Masukkan username: ");
+                    String username = input.nextLine().trim();
+                    searchHistory.insert(username);
+                    break;
+
+                case 2:
+                    System.out.print("Username yang dicari: ");
+                    String target = input.nextLine().trim();
+                    searchHistory.search(target);
+                    break;
+
+                case 3:
+                    searchHistory.inOrder();
+                    break;
+
+                case 4:
+                    searchHistory.displayTree();
+                    break;
+
+                case 0:
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak valid.");
+            }
+        }
+    }
+
+    public static void chatCompressionMenu(Scanner input) {
+
+        System.out.println("\n=================================");
+        System.out.println("       CHAT COMPRESSION");
+        System.out.println("       HUFFMAN CODING");
+        System.out.println("=================================");
+
+        System.out.print("Masukkan pesan obrolan: ");
+
+        String message = input.nextLine();
+
+        if (message.trim().isEmpty()) {
+            System.out.println("Pesan tidak boleh kosong!");
+            return;
+        }
+
+        huffman.compress(message);
     }
 }
